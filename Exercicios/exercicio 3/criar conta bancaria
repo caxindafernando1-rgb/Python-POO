@@ -30,4 +30,4 @@ class contaBancaria:
 g1 = contaBancaria(1234, "Fernandes Caxinda", 200000)
 g1.depositar(2000)
 g1.sacar(1_000_000)
-print(g1)
+print(g1.__doc__)
