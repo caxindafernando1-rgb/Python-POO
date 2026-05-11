@@ -1,0 +1,32 @@
+# Declaração da Class
+class Gafanhotos():
+      """"
+      Esta class mostra um Gafanhoto que tem nome e idade-
+      Para criar uma nova pessoa, use
+      variavel = Gafanhoto(nome, idade)
+      """
+      def __init__(self, nome = "Vazio", idade = 0 ): #Definição do Método
+            # Atributo da instancia
+            self.nome = nome
+            self.idade = idade
+
+
+      # Método da instância
+      def aniversario(self):
+            self.idade = self.idade + 1
+      
+      
+      def __str__(self): #dendur Mithod
+            return f"{self.nome} é um Gafanhoto e tem {self.idade} anos de idade"
+      
+      def __gastate__(self):
+            return f"estado: nome = {self.nome}; idade = {self.idade}"
+
+      
+
+# Declaração dos Objectos
+g1 = Gafanhotos("FE", 18)
+g1.aniversario()
+print(g1.__dict__)#atributos
+print(g1.__gastate__())#metodos
+
