@@ -1,4 +1,4 @@
-# Declaração da Class
+#Declaração da Class
 class Gafanhotos():
       def __unit__(self): #Definição do Método
             # Atributo da instancia
@@ -30,5 +30,3 @@ while True:
       else:
             print('\033[1;31m Resposta incorreta! \n Tenta novamente! \033[m')
 print(g1.mensagem())
-
-
