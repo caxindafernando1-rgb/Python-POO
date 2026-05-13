@@ -1,0 +1,7 @@
+from rich import print
+from rich.panel import Panel
+caixa = Panel("[red]esse aqui é um painel de exemplo 👍[/]", title ="Mensagem", style="blue")
+
+print(caixa)
+
+

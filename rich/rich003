@@ -1,0 +1,36 @@
+from rich import print
+from rich import inspect
+
+class contaBancaria:
+      """
+      Cria uma conta bancaria e permite fazer saques e depositos 
+      
+      """
+      def __init__(self, id, titular = "", saldo = 0):
+            self.id = id
+            self.titular = titular
+            self.saldo = saldo
+            print(f"\033[1;39m Conta nº {self.id} Criada com sucesso! Saldo actual {self.saldo} Kz's\033[m")
+
+      def __str__(self):
+            return f"\033[1;36m Conta nº = {self.id} \n Titular = {self.titular} \n Saldo atual = {self.saldo} \033[m"
+      
+      def depositar(self, valor):
+            self.saldo += valor
+            print(f"\033[1;32m Deposito de {valor:,.2f} na conta {self.id} \033[m")
+
+
+      def saque(self, valor):
+            if self.saldo < valor:
+                  print(f"\033[1;31m Saque de {valor:,.2f} recusado pelo seu banco \033[m")
+            else:
+                  self.saldo -= valor
+                  print(f"\033[1;32m Saque de {valor:,.2f} efectuado com sucesso! \033[m") 
+
+
+
+g1 = contaBancaria(1234, "Fernando Caxinda", 2000)
+g1.depositar(100)
+g1.saque(4000)
+
+inspect(g1)
