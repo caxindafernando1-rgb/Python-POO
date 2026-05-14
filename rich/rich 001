@@ -1,6 +1,9 @@
+from rich.traceback import install
+install()
 from rich import print
 from rich.panel import Panel
-caixa = Panel("[red]esse aqui é um painel de exemplo 👍[/]", title ="Mensagem", style="blue")
+
+caixa = Panel("[green] este é um exemplo de painel \n onde posso colocar textos [/]", title="Exemplo", style="blue")
 
 print(caixa)
 

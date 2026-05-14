@@ -1,0 +1,20 @@
+from rich import print
+from rich.table import Table
+from rich.panel import Panel
+
+
+tabela = Table(title="[red] Pauta Escolar [/]")
+
+tabela.add_column("[white]Nº[/]", justify="left", style="white")
+tabela.add_column("[blue] Nome [/]",justify="left", style="blue")
+tabela.add_column("[yellow]1ª NOta[/]", justify="left", style="green")
+tabela.add_column("[yellow] 2ª Nota[/]", justify="left", style="green")
+
+tabela.add_row("1º","Fernando Caxinda", "14", "19")
+tabela.add_row("2º", "Manuel Joaquim", "[red]2[/]", "[red]9[/]")
+tabela.add_row("3º", "Antonio Vanilson", "12", "19")
+tabela.add_row("4º", "Maria Antonio", "15", "[red]2[/]")
+tabela.add_row("5º", "Miguel Filho", "16", "17")
+
+
+print(tabela)
