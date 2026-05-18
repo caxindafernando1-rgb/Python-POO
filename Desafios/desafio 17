@@ -1,0 +1,23 @@
+from rich.traceback import install
+install()
+from rich import print
+from rich.panel import Panel
+
+class Produto:
+
+      def __init__(self, nome = "Produto desconhecido", preço = 0):
+            self.nome = nome
+            self.preço = preço
+
+      def etiqueta(self):
+            conteudo = f"{self.nome.center(30, '-')}"
+            conteudo += f"{'.' * 30}"
+            preçof = f"{self.preço:,.2f}"
+            conteudo += f"{preçof.center(30, '-')}"
+            etiqueta = Panel(conteudo, title="Produto", width=34, style="red")
+            print(etiqueta)
+
+
+
+g2 = Produto("Massa", 2000)
+g2.etiqueta()

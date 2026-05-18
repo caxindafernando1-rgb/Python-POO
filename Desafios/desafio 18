@@ -1,0 +1,36 @@
+from rich.traceback import install
+install()
+from rich import print
+from rich.panel import Panel
+class churrasco():
+      consumo_padrao = 0.400 #casa pessoa come em media 400g de carne
+      preço_kg = 82.40# cada kg de carne custa 82.40
+
+      def __init__(self, titulo, quant):
+            self.titulo = titulo
+            self.participantes = quant
+      
+      def calcular_qtd_carne(self)->float:
+            return self.participantes * churrasco.consumo_padrao
+      
+      def calcular_custo_total(self)->float:
+            return self.calcular_qtd_carne() * self.__class__.preço_kg
+      
+      def calcular_custo_individual(self)->float:
+            return self.calcular_custo_total()/ self.participantes
+
+      def __str__(self):
+            return f"Esse é o {self.titulo} com {self.participantes} pessoas participando."
+      
+      def analisar(self):
+            conteudo = f"Analisando {self.titulo} com {self.participantes}"
+            conteudo += f"\nCada participante comerá {churrasco.consumo_padrao} e cada kg custa {churrasco.preço_kg}"
+            conteudo += f"\n recomendo comprar {self.calcular_qtd_carne():.3f} de carne"
+            conteudo += f"\n o custo total sera de de {self.calcular_custo_total():,.2f}"
+            conteudo += f"\n cada pessoa pagara {self.calcular_custo_individual():,.2f} para participar"
+            panel = Panel(conteudo, title=self.titulo)
+            print(panel)
+
+
+c1 = churrasco("Churras dos Amigos", 15)
+c1.analisar()
