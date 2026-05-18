@@ -2,35 +2,34 @@ from rich.traceback import install
 install()
 from rich import print
 from rich.panel import Panel
-class churrasco():
-      consumo_padrao = 0.400 #casa pessoa come em media 400g de carne
-      preço_kg = 82.40# cada kg de carne custa 82.40
 
-      def __init__(self, titulo, quant):
+
+class churrasco:
+      consumo_por_pessoa = 400
+      preço_por_kg = 1000
+
+      def __init__(self, titulo = "Titulo da actividade não definido", quant = 0):
             self.titulo = titulo
             self.participantes = quant
-      
-      def calcular_qtd_carne(self)->float:
-            return self.participantes * churrasco.consumo_padrao
-      
-      def calcular_custo_total(self)->float:
-            return self.calcular_qtd_carne() * self.__class__.preço_kg
-      
-      def calcular_custo_individual(self)->float:
-            return self.calcular_custo_total()/ self.participantes
 
-      def __str__(self):
-            return f"Esse é o {self.titulo} com {self.participantes} pessoas participando."
+      
+      def quant_tot_carne(self):
+            return self.consumo_por_pessoa * self.participantes
+      
+      def custo_total(self):
+            return self.quant_tot_carne() * churrasco.preço_por_kg
+      
+      def custo_individual(self):
+            return self.custo_total()/ self.participantes
       
       def analisar(self):
-            conteudo = f"Analisando {self.titulo} com {self.participantes}"
-            conteudo += f"\nCada participante comerá {churrasco.consumo_padrao} e cada kg custa {churrasco.preço_kg}"
-            conteudo += f"\n recomendo comprar {self.calcular_qtd_carne():.3f} de carne"
-            conteudo += f"\n o custo total sera de de {self.calcular_custo_total():,.2f}"
-            conteudo += f"\n cada pessoa pagara {self.calcular_custo_individual():,.2f} para participar"
-            panel = Panel(conteudo, title=self.titulo)
+            conteudo = f"Tema: [black]{self.titulo}[/]\n Nº de participantes : [blue]{self.participantes}[/]"
+            conteudo += f"\n Quantidade de carne necessaria [red]{self.quant_tot_carne():,.2f}[/] kwanzas"
+            conteudo += f"\n O custo total para a quantidade de carne necessaria, será de  [green]{self.custo_total():,.2f}[/] kwanzas "
+            conteudo += f"\n Cada um dos participantes deve contribuir com [blue]{self.custo_individual():,.2f}[/] kwanzas"
+            panel = Panel(conteudo, title="ACTIVIDADE", width=88)
             print(panel)
 
 
-c1 = churrasco("Churras dos Amigos", 15)
+c1 = churrasco("Grelhados dos 12", 12)
 c1.analisar()
