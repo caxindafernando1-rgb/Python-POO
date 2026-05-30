@@ -1,33 +1,29 @@
 from rich import print
 from rich.traceback import install
 install()
-import time
+from rich.panel import Panel
 
-class Livro:
-      def __init__(self, titulo, paginas):
-            self.titulo= titulo
-            self.total_paginas = paginas
-            self.pagina_atual = 1
 
-            print(f":open_book: [blue] Você acabou de abrir o livro [red]{self.titulo}[/] que tem {self.total_paginas} páginas agora está na pagina {self.pagina_atual}[/]")
 
-      def avançar_paginas(self, qtd = 1):
-            cont = 0
-            for pg in range(0, qtd, 1):
-                  if not self.fim_do_livro():
-                        self.pagina_atual += 1
-                        print(f" {self.pagina_atual}  ▶️  ", end = '')
-                        time.sleep(0.3)
-                        cont += 1
-            print(f"Você avançou {cont} páginas e agor está na pagina {self.pagina_atual}")
-            if self.fim_do_livro():
-                  print(f" 📕 Você chegou ao final do livro {self.titulo} ")
+class Gamer:
+      def __init__(self, nome, nick):
+            self.nome = nome
+            self.nick = nick
+            self.favoritos = list()
 
-      def fim_do_livro(self) -> bool: 
-            return True if self.pagina_atual == self.total_paginas else False
+      def add_favoritos(self, game):
+            self.favoritos.append(game)
+            self.favoritos = sorted(self.favoritos, key=str.lower)
 
-l1 = Livro("10 coisa que aprendi", 20)
-l1.avançar_paginas(5)
-l1.avançar_paginas(10)
-l1.avançar_paginas(35)
-l1.avançar_paginas(34)
+      def ficha(self):
+            conteudo = f"Nome real: [black]{self.nome}[/]"
+            conteudo += f"\n[red]Lista de Jogos favoritos: [/]"
+            for num, game in enumerate(self.favoritos):
+                  conteudo += f"\n 🎮 [blue]{game}[/]"
+            painel = Panel(conteudo, title=f"Jogador {self.nick}", width=45)
+            print(painel)
+
+g1 = Gamer("Fernandes Caxinda", "Caxind@2025")
+g1.add_favoritos("God of wor")
+g1.ficha()
+           
