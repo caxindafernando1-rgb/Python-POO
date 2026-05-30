@@ -16,14 +16,14 @@ class Gamer:
             self.favoritos = sorted(self.favoritos, key=str.lower)
 
       def ficha(self):
-            conteudo = f"Nome real: [blue]{self.nome}[/]"
+            conteudo = f"Nome real: [black]{self.nome}[/]"
             conteudo += f"\n[red]Lista de Jogos favoritos: [/]"
             for num, game in enumerate(self.favoritos):
-                  conteudo += f"\n Jogo favorito: [red]{game}[/]"
+                  conteudo += f"\n 🎮 [blue]{game}[/]"
             painel = Panel(conteudo, title=f"Jogador {self.nick}", width=45)
             print(painel)
 
-g1 = Gamer("Fernandes", "Caxind@2025")
+g1 = Gamer("Fernandes Caxinda", "Caxind@2025")
 g1.add_favoritos("God of wor")
 g1.ficha()
             
