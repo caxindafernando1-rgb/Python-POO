@@ -1,0 +1,37 @@
+from rich import print
+from rich.traceback import install
+install()
+
+class Caneta:
+      def __init__(self, cor = "azul"):
+            escolha=""
+            match cor.lower().strip():
+                  case "vermelho":
+                        escolha = "[red]"
+                  case "azul":
+                        escolha = "[blue]"
+                  case "preto":
+                        escolha = "[black]"
+                  case "verde":
+                        escolha = "[green]"
+            self.cor = escolha
+            self.tampada = True
+
+      def escrever(self, msg):
+            if self.tampada:
+                  print(f"A {self.cor}caneta[/] esta tampada!")
+            else:
+                  print(f"{self.cor}{msg}[/]")
+      
+      def quebrar_linha(self, qtd):
+            print("\n" * qtd)
+
+      def tampada(self):
+            self.tampada = True
+
+      def destampada(self):
+            self.tampada = False
+
+c1 = Caneta("azul")
+c1.destampada()
+c1.escrever("fim do exercicio")
