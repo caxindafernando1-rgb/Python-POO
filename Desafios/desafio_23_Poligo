@@ -1,0 +1,16 @@
+from rich import print, inspect
+from Poligono import quadrado, circulo
+
+
+def main ():
+      q = quadrado(4)
+      #inspect(q, methods=True)
+      print(f"um quadrado de lado {q.lado} tem perimetro de {q.perimetro()}mm")
+      print(f"um guadrado de lado {q.lado} tem area de {q.area()}mm2")
+
+      c = circulo()
+      print(f"um circulo de raio {c.raio}cm tem perimetro de {c.perimetro():.1f}cm")
+      print(f"um circulo de raio {c.raio}cm tem area de {c.area():.1f}cm2")
+
+if __name__ == "__main__":
+      main()
