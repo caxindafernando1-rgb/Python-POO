@@ -1,9 +1,9 @@
 from rich import print, inspect
-from Poligono import quadrado, circulo
+from Poligono import Quadrado, circulo
 
 
 def main ():
-      q = quadrado(4)
+      q = Quadrado(4)
       #inspect(q, methods=True)
       print(f"um quadrado de lado {q.lado} tem perimetro de {q.perimetro()}mm")
       print(f"um guadrado de lado {q.lado} tem area de {q.area()}mm2")
