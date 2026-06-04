@@ -2,10 +2,9 @@ from abc import ABC, abstractmethod
 import math
 
 class Poligono(ABC):
-      def __init__(self, lado = 1):
-            self.qtd_lado = lado
+      def __init__(self, lado):
+            self.qtd_lados = lado
 
-      
       @abstractmethod
       def perimetro(self)-> float:
             pass
@@ -14,28 +13,29 @@ class Poligono(ABC):
       def area(self)-> float:
             pass
 
-class quadrado(Poligono):
-      def __init__(self, lado):
+
+class Quadrado(Poligono):
+      def __init__(self, lado = 1):
             super().__init__(4)
             self.lado = lado
 
       def perimetro(self):
-            return self.lado *  4
-      
+            self.lado ** 2
+
       def area(self):
-            return self.lado ** 2
+            return self.lado ** 2 
       
+
 class circulo(Poligono):
-      def __init__(self, raio= 1):
+      def __init__(self, raio = 1):
             super().__init__(0)
             self.raio = raio
 
-            
+      def area(self):
+            return 2 * math.pi * self.raio
 
       def perimetro(self):
-            return 2 * math.pi * self.raio
+            return math.pi ** 2
       
-      def area(self):
-            return math.pi * self.raio ** 2
             
       
